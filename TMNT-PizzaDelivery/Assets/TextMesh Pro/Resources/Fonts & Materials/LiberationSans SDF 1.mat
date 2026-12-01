@@ -64,8 +64,8 @@ Material:
     - _WeightNormal: 0
     m_Colors:
     - _ClipRect: {r: -32767, g: -32767, b: 32767, a: 32767}
-    - _FaceColor: {r: 0, g: 1, b: 0.032713413, a: 1}
-    - _OutlineColor: {r: 0.14631534, g: 1, b: 0, a: 1}
-    - _UnderlayColor: {r: 0.11656284, g: 1, b: 0, a: 1}
+    - _FaceColor: {r: 0.8556142, g: 0, b: 1, a: 1}
+    - _OutlineColor: {r: 0.9963198, g: 0, b: 1, a: 1}
+    - _UnderlayColor: {r: 0.92502785, g: 0, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
