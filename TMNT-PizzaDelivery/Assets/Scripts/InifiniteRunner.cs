@@ -46,6 +46,10 @@ public class InifiniteRunner : MonoBehaviour
     private float coyoteCounter;
     private float jumpBufferCounter;
 
+    private bool hasIsGroundedParam;
+    private bool hasJumpParam;
+    private bool hasDieParam;
+
     private static readonly int IsGroundedHash = Animator.StringToHash("IsGrounded");
     private static readonly int JumpTriggerHash = Animator.StringToHash("Jump");
     private static readonly int DieTriggerHash = Animator.StringToHash("Die");
@@ -65,6 +69,32 @@ public class InifiniteRunner : MonoBehaviour
 
         rb.freezeRotation = true;
         rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
+    }
+
+    private void Start()
+    {
+        CacheAnimatorParameters();
+    }
+
+    private void CacheAnimatorParameters()
+    {
+        if (animator == null || animator.runtimeAnimatorController == null) return;
+
+        foreach (AnimatorControllerParameter param in animator.parameters)
+        {
+            if (param.nameHash == IsGroundedHash && param.type == AnimatorControllerParameterType.Bool)
+            {
+                hasIsGroundedParam = true;
+            }
+            else if (param.nameHash == JumpTriggerHash && param.type == AnimatorControllerParameterType.Trigger)
+            {
+                hasJumpParam = true;
+            }
+            else if (param.nameHash == DieTriggerHash && param.type == AnimatorControllerParameterType.Trigger)
+            {
+                hasDieParam = true;
+            }
+        }
     }
 
     private void Update()
@@ -109,7 +139,7 @@ public class InifiniteRunner : MonoBehaviour
             ExecuteJump();
         }
 
-        if (animator != null)
+        if (animator != null && hasIsGroundedParam)
         {
             animator.SetBool(IsGroundedHash, isGrounded);
         }
@@ -174,7 +204,7 @@ public class InifiniteRunner : MonoBehaviour
             audioSource.PlayOneShot(jumpSound, jumpSoundVolume);
         }
 
-        if (animator != null)
+        if (animator != null && hasJumpParam)
         {
             animator.SetTrigger(JumpTriggerHash);
         }
@@ -211,7 +241,7 @@ public class InifiniteRunner : MonoBehaviour
         isDead = true;
         rb.linearVelocity = Vector2.zero;
 
-        if (animator != null)
+        if (animator != null && hasDieParam)
         {
             animator.SetTrigger(DieTriggerHash);
         }
